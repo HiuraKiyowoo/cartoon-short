@@ -69,6 +69,24 @@ export const townsfolk = (v = 0): Outfit => {
   return v % 2 ? { ...o, hat: "bonnet", dress: ["#d9a441", "#c25a7a", "#5a8fc2"][v % 3] } : { ...o, hat: "tophat" };
 };
 
+// ---------------- London 1814 (Beer Flood) ----------------
+// Crick: juru gudang, baju kerja coklat + apron kulit, topi kain
+export const CRICK: Outfit = { jacket: "#6b4a2e", pants: "#3b3328", boots: "#2a1f14", hat: "cap", cap: "#4a3420", skin: SKINS[1] };
+// Atasan: jas gelap + rompi + topi, kumis
+export const BOSS: Outfit = { jacket: "#2f3a4a", pants: "#3b3f52", boots: "#2a1f14", hat: "tophat", belt: "#c9a24e", buttons: "#e8c45a", moustache: "#2a201a", build: "stout", skin: SKINS[0] };
+// Pekerja pabrik: baju kasar + rompi
+export const WORKER: Outfit = { jacket: "#7a5a3c", pants: "#3b3328", boots: "#2a1f14", hat: "cap", cap: "#3b3328", skin: SKINS[2] };
+// Pelayat: pakaian gelap (berkabung)
+export const MOURNER: Outfit = { jacket: "#2a2420", pants: "#1f1a16", boots: "#1a1410", hat: "bonnet", skin: SKINS[3] };
+// Warga panik: pakaian sehari-hari warna-warni
+export const CITIZEN: Outfit = { jacket: "#b5653f", pants: "#3b3f52", boots: "#4a3426", hat: "cap", cap: "#5d7a3a", skin: SKINS[0] };
+
+export const crick = (v = 0): Outfit => ({ ...CRICK, skin: SKINS[v % 4] });
+export const boss = (v = 0): Outfit => ({ ...BOSS, skin: SKINS[v % 4] });
+export const worker = (v = 0): Outfit => ({ ...WORKER, skin: SKINS[v % 4] });
+export const mourner = (v = 0): Outfit => ({ ...MOURNER, skin: SKINS[v % 4] });
+export const citizen = (v = 0): Outfit => ({ ...CITIZEN, skin: SKINS[v % 4] });
+
 export class Pen {
   g: CanvasRenderingContext2D;
   ol = 12;
